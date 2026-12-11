@@ -1,7 +1,7 @@
 import { Theme } from "theme.slint";
 import { Page, SidebarEntry, SoundChoice } from "types.slint";
 import { Nav, Player, Queue, Playlists, Backdrop, Actions, Chrome, Library, Server, Focus, Keys, Equalizer, Visualizer, Radio, Sound, Output } from "stores.slint";
-import { Icon, Icons, IconButton, Cover, Slider, ArtistLinks, LinkText, FocusRing, FocusTarget, MarqueeText, TipAbove, TextButton, Segmented, Switch } from "widgets.slint";
+import { Icon, Icons, IconButton, Cover, Slider, ArtistLinks, LinkText, FocusRing, FocusTarget, MarqueeText, TipAbove, TipBubble, TextButton, Segmented, Switch } from "widgets.slint";
 import { StationLogo, LivePill, LiveCard } from "radio.slint";
 import { QueueList } from "lists.slint";
 import { AutoFlickable, AutoscrollBlock } from "autoscroll.slint";
@@ -1679,6 +1679,12 @@ export component PlayerBar inherits Rectangle {
                 zone: "bar";
                 changed(v) => { Actions.set-volume(v); }
                 keyed(v) => { Actions.set-volume(v); }
+                // What it is set to, in dB too, above it while the pointer is on it or moves it.
+                if volume.hovered || volume.active: TipBubble {
+                    x: (volume.width - self.width) / 2;
+                    y: -self.height - 8px;
+                    text: Player.volume-note;
+                }
             }
             IconButton {
                 y: (parent.height - self.height) / 2;

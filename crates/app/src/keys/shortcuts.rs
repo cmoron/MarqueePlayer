@@ -228,7 +228,7 @@ pub fn run(st: &Rc<State>, s: Shortcut) {
         Action::Next => playback::next(st),
         Action::VolumeUp | Action::VolumeDown => {
             let v = playback::nudge_volume(st, if a == Action::VolumeUp { 1 } else { -1 });
-            views::flash(st, &tr!("Volume {}%", (v * 100.0).round()));
+            views::flash(st, &playback::volume_text(v));
         }
         Action::Mute => {
             playback::toggle_mute(st);

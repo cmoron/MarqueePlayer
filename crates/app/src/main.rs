@@ -894,7 +894,7 @@ fn wire(app: &AppWindow) {
     chrome.on_mini_volume(|steps| {
         state::with(|st| {
             let v = playback::nudge_volume(st, steps);
-            views::flash(st, &tr!("Volume {}%", (v * 100.0).round()));
+            views::flash(st, &playback::volume_text(v));
         });
     });
     let nav = app.global::<Nav>();

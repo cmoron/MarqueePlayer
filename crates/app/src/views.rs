@@ -1664,6 +1664,7 @@ pub fn refresh_player_settings(st: &Rc<State>) {
     let s = st.settings.borrow();
     let p = app.global::<Player>();
     p.set_volume(s.volume);
+    p.set_volume_note(crate::playback::volume_text(s.volume).into());
     p.set_preamp(format!("{:+} dB", s.preamp_db.round() as i32).replace("+0", "0").into());
     p.set_muted(s.muted);
     p.set_limit_peaks(s.limit_peaks);

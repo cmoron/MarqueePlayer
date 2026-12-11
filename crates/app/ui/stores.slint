@@ -397,6 +397,8 @@ export global Player {
     // would end on another physical pixel (playback.rs, `bar_moves`). 0: not known yet.
     in-out property <length> seek-width;
     in-out property <float> volume: 0.8;
+    // "Volume 60% · −8.9 dB": the bubble over the volume slider (playback.rs, `volume_text`).
+    in-out property <string> volume-note;
     in-out property <bool> muted;
     // "Off" / "Track" / "Album"
     in-out property <string> gain-mode: "Track";

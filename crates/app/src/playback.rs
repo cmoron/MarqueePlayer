@@ -1105,6 +1105,14 @@ pub fn set_volume(st: &Rc<State>, v: f32) {
     crate::media::update_options(st);
 }
 
+/// What the pill says of a volume: "Volume 60% · −8.9 dB". The dB are the gain the output
+/// applies, which squares the slider's position (player-core's output.rs): 40 log10 v. None at
+/// 0, which is silence.
+pub fn volume_text(v: f32) -> String {
+    let percent = tr!("Volume {}%", (v * 100.0).round());
+    if v > 0.0 { format!("{percent} \u{b7} {}", crate::eq::db_text(40.0 * f64::from(v).log10())) } else { percent }
+}
+
 /// Step the volume by `steps` of 5% (the volume keys, the wheel over the tray icon), on
 /// the 5% grid so up and down retrace each other. Returns the new volume.
 pub fn nudge_volume(st: &Rc<State>, steps: i32) -> f32 {
@@ -1142,7 +1150,15 @@ pub fn apply_gain(st: &Rc<State>) {
 
 #[cfg(test)]
 mod tests {
-    use super::counts_after;
+    use super::{counts_after, volume_text};
+
+    #[test]
+    fn the_volume_note_says_the_gain_in_db() {
+        assert_eq!(volume_text(1.0), "Volume 100% \u{b7} 0 dB");
+        assert_eq!(volume_text(0.6), "Volume 60% \u{b7} \u{2212}8.9 dB");
+        assert_eq!(volume_text(0.05), "Volume 5% \u{b7} \u{2212}52.0 dB");
+        assert_eq!(volume_text(0.0), "Volume 0%");
+    }
 
     /// A shuffled album of ten starts on any of its tracks (the clock's nanoseconds alone
     /// always gave the first on Windows, where they come in hundreds).

@@ -652,6 +652,8 @@ export component Slider inherits Rectangle {
     // What the slider shows, and whether that is the user's target rather than `value`.
     out property <float> shown-value: shown;
     out property <bool> active: ta.pressed || hold >= 0;
+    // The pointer is on it.
+    out property <bool> hovered: ta.has-hover;
     private property <length> end: round(root.width * clamp(root.shown, 0, 1) / 1phx) * 1phx;
     changed value => {
         if hold >= 0 && abs(value - hold) <= settle { hold = -1; }
